@@ -1,0 +1,25 @@
+from email_validator import EmailNotValidError, validate_email
+
+
+def check_email():
+  while True:
+    email_input = input(
+        "\nВведите email для проверки (или 'выход' для завершения): "
+    ).strip()
+
+    if email_input.lower() in ["выход", "exit", "quit"]:
+      print("Программа завершена.")
+      break
+
+    try:
+      email_info = validate_email(email_input, check_deliverability=True)
+      print(
+          f"✅ Почта '{email_info.normalized}' написана правильно, и её домен"
+          " существует!"
+      )
+    except EmailNotValidError as e:
+      print(f"❌ Ошибка: {e}")
+
+
+if __name__ == "__main__":
+  check_email()
